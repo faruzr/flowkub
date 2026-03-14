@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowkub — งานไหล ธุรกิจโต | AI Workflow Automation สำหรับ SME ไทย</title>
+<meta name="description" content="Flowkub ช่วย SME ไทยลดงาน manual 80% ด้วย AI Workflow Automation — เชื่อม LINE OA, PromptPay, e-Tax ทำให้เสร็จ ดูแลให้ต่อ เริ่มต้น 15,000 บาท">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1B2A4A;
+    --primary-light: #2D4A7A;
+    --accent: #00C9A7;
+    --accent-dark: #00a88c;
+    --coral: #FF6B6B;
+    --warm: #FFD93D;
+    --bg: #F7F8FC;
+    --card: #ffffff;
+    --text: #2D3436;
+    --text-light: #636E72;
+    --border: #E8ECF1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans Thai', 'Poppins', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(27,42,74,0.95); backdrop-filter: blur(12px);
+    padding: 14px 0; transition: all 0.3s;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.5em;
+    color: white; letter-spacing: -1px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); font-size: 0.9em; font-weight: 500; transition: color 0.3s; }
+  .nav-links a:hover { color: white; }
+  .nav-cta {
+    background: var(--accent); color: white !important; padding: 10px 24px;
+    border-radius: 50px; font-weight: 700; font-size: 0.88em;
+    transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  /* Mobile menu */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; border-radius: 2px; transition: all 0.3s; }
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: linear-gradient(165deg, #1B2A4A 0%, #1a3a6a 50%, #1B2A4A 100%);
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden; padding: 120px 24px 80px;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 80px; background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-text { color: white; }
+  .hero-badge {
+    display: inline-block; background: rgba(0,201,167,0.15);
+    color: var(--accent); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.82em; font-weight: 600; margin-bottom: 20px;
+    border: 1px solid rgba(0,201,167,0.3);
+  }
+  .hero h1 {
+    font-family: 'Poppins', 'Noto Sans Thai', sans-serif;
+    font-size: 3.2em; font-weight: 900; line-height: 1.2;
+    margin-bottom: 20px; letter-spacing: -1px;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--accent), var(--warm));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { font-size: 1.1em; opacity: 0.85; margin-bottom: 32px; max-width: 500px; line-height: 1.9; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 700; font-size: 1.05em;
+    transition: all 0.3s; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,201,167,0.3);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0,201,167,0.4); }
+  .btn-secondary {
+    background: transparent; color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 600; font-size: 1.05em;
+    border: 2px solid rgba(255,255,255,0.3); cursor: pointer;
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+    z-index: 10; text-align: center; animation: bounce 2s infinite;
+  }
+  .scroll-hint span { display: block; color: rgba(255,255,255,0.4); font-size: 0.75em; margin-bottom: 8px; }
+  .scroll-arrow { width: 24px; height: 24px; border-right: 2px solid rgba(255,255,255,0.3); border-bottom: 2px solid rgba(255,255,255,0.3); transform: rotate(45deg); margin: 0 auto; }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* Hero visual */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .workflow-preview {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 32px; width: 100%;
+    backdrop-filter: blur(8px);
+  }
+  .wf-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .wf-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .wf-title { color: rgba(255,255,255,0.5); font-size: 0.8em; font-family: 'Poppins', monospace; }
+  .wf-nodes { display: flex; flex-direction: column; gap: 12px; }
+  .wf-node {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .wf-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2em; flex-shrink: 0; }
+  .wf-node-text { color: white; font-size: 0.88em; }
+  .wf-node-sub { color: rgba(255,255,255,0.5); font-size: 0.75em; }
+  .wf-arrow { text-align: center; color: var(--accent); font-size: 1.2em; margin: -4px 0; }
+
+  /* ============ TRUST BAR ============ */
+  .trust-bar {
+    background: white; padding: 40px 24px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-bar .trust-label { color: var(--text-light); font-size: 0.85em; margin-bottom: 20px; }
+  .trust-items { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center; }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--primary); font-weight: 600; font-size: 0.95em;
+  }
+  .trust-icon { font-size: 1.4em; }
+  .trust-highlight { color: var(--accent); font-weight: 800; }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    color: var(--accent); font-weight: 700; font-size: 0.85em;
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 2.2em; font-weight: 800; color: var(--primary);
+    margin-bottom: 16px; line-height: 1.3;
+  }
+  .section-desc { color: var(--text-light); font-size: 1.05em; max-width: 600px; margin-bottom: 48px; }
+
+  /* Scroll animation */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ PAIN POINTS ============ */
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pain-card {
+    background: white; border-radius: 16px; padding: 32px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    border: 1px solid var(--border); transition: all 0.3s;
+    text-align: center;
+  }
+  .pain-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); border-color: var(--coral); }
+  .pain-icon { font-size: 2.5em; margin-bottom: 16px; }
+  .pain-card h4 { color: var(--primary); margin-bottom: 8px; font-size: 1.1em; }
+  .pain-card p { color: var(--text-light); font-size: 0.9em; }
+  .pain-time { display: inline-block; background: #fff0f0; color: var(--coral); padding: 4px 12px; border-radius: 20px; font-size: 0.78em; font-weight: 700; margin-top: 12px; }
+
+  /* ============ HOW IT WORKS ============ */
+  .how-section { background: var(--primary); color: white; }
+  .how-section .section-label { color: var(--warm); }
+  .how-section .section-title { color: white; }
+  .how-section .section-desc { color: rgba(255,255,255,0.65); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .step { text-align: center; padding: 24px; position: relative; }
+  .step:not(:last-child)::after {
+    content: ''; position: absolute; top: 38px; right: -6px;
+    width: 12px; height: 2px; background: rgba(255,255,255,0.2);
+  }
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Poppins'; font-weight: 900; font-size: 1.2em;
+    margin: 0 auto 16px;
+  }
+  .step h4 { margin-bottom: 8px; font-size: 1.05em; }
+  .step p { opacity: 0.65; font-size: 0.88em; }
+
+  /* ============ RESULTS ============ */
+  .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .result-card {
+    background: white; border-radius: 16px; padding: 32px; text-align: center;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .result-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+  .result-number {
+    font-family: 'Poppins'; font-size: 2.8em; font-weight: 900;
+    color: var(--accent); line-height: 1;
+  }
+  .result-label { color: var(--text-light); font-size: 0.9em; margin-top: 8px; }
+  .result-note { font-size: 0.75em; color: var(--text-light); margin-top: 4px; opacity: 0.7; }
+
+  /* ============ CASE STUDIES ============ */
+  .cases-section { background: var(--primary); color: white; }
+  .cases-section .section-label { color: var(--warm); }
+  .cases-section .section-title { color: white; }
+  .cases-section .section-desc { color: rgba(255,255,255,0.65); }
+  .case-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .case-tab {
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 50px;
+    padding: 10px 24px; font-size: 0.9em; font-weight: 600;
+    cursor: pointer; transition: all 0.3s; user-select: none;
+  }
+  .case-tab:hover { background: rgba(255,255,255,0.12); color: white; }
+  .case-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .case-content { display: none; }
+  .case-content.active { display: block; }
+  .case-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 36px; backdrop-filter: blur(8px);
+  }
+  .case-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .case-header h3 { font-size: 1.4em; font-weight: 800; }
+  .case-badge {
+    background: var(--accent); color: white; padding: 4px 14px;
+    border-radius: 50px; font-size: 0.78em; font-weight: 700;
+  }
+  .case-before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  .case-ba-box { padding: 20px; border-radius: 14px; }
+  .case-ba-box.before { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.2); }
+  .case-ba-box.after { background: rgba(0,201,167,0.1); border: 1px solid rgba(0,201,167,0.2); }
+  .case-ba-label { font-weight: 700; font-size: 0.82em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .case-ba-box.before .case-ba-label { color: var(--coral); }
+  .case-ba-box.after .case-ba-label { color: var(--accent); }
+  .case-ba-box p { font-size: 0.9em; opacity: 0.85; line-height: 1.8; }
+  .case-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+  .case-stat {
+    background: rgba(255,255,255,0.08); border-radius: 14px; padding: 20px 28px;
+    text-align: center; border: 1px solid rgba(255,255,255,0.08); flex: 1; min-width: 120px;
+  }
+  .case-stat-num { font-family: 'Poppins'; font-size: 1.8em; font-weight: 900; color: var(--accent); line-height: 1; }
+  .case-stat-label { font-size: 0.82em; opacity: 0.65; margin-top: 6px; }
+
+  @media (max-width: 600px) {
+    .case-before-after { grid-template-columns: 1fr; }
+    .case-stats { flex-direction: column; }
+  }
+
+  /* ============ SERVICES ============ */
+  .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .service-card {
+    background: white; border-radius: 16px; padding: 36px;
+    border: 2px solid var(--border); transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,201,167,0.1); }
+  .service-card.featured { border-color: var(--accent); }
+  .service-card.featured::before {
+    content: 'แนะนำ'; position: absolute; top: 20px; right: -30px;
+    background: var(--accent); color: white; padding: 4px 40px;
+    font-size: 0.75em; font-weight: 700; transform: rotate(45deg);
+  }
+  .service-emoji { font-size: 2em; margin-bottom: 12px; }
+  .service-card h4 { color: var(--primary); font-size: 1.2em; margin-bottom: 6px; }
+  .service-card .service-sub { color: var(--text-light); font-size: 0.88em; margin-bottom: 16px; }
+  .service-card .service-features { list-style: none; margin-bottom: 20px; }
+  .service-card .service-features li {
+    padding: 6px 0; font-size: 0.9em; padding-left: 22px; position: relative;
+  }
+  .service-card .service-features li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .service-price { font-size: 1.4em; font-weight: 800; color: var(--accent); }
+  .service-price-sub { font-size: 0.8em; color: var(--text-light); font-weight: 400; }
+
+  /* ============ INTEGRATION ============ */
+  .integration-logos {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    margin-top: 32px;
+  }
+  .int-logo {
+    background: white; border-radius: 12px; padding: 16px 22px;
+    border: 1px solid var(--border); font-weight: 600;
+    font-size: 0.9em; color: var(--primary); display: flex;
+    align-items: center; gap: 8px; transition: all 0.3s;
+  }
+  .int-logo:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .int-logo .int-icon { font-size: 1.3em; }
+
+  /* ============ FAQ ============ */
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    background: white; border-radius: 14px; margin-bottom: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: all 0.3s;
+  }
+  .faq-item:hover { border-color: #ddd; }
+  .faq-q {
+    padding: 20px 24px; cursor: pointer; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.95em; color: var(--primary); user-select: none;
+  }
+  .faq-q::after { content: '+'; font-size: 1.4em; color: var(--accent); font-weight: 300; transition: transform 0.3s; }
+  .faq-item.open .faq-q::after { content: '−'; }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 24px; color: var(--text-light); font-size: 0.9em; line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ============ CTA SECTION ============ */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    text-align: center; padding: 80px 24px;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: -50%; left: -20%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,201,167,0.1) 0%, transparent 70%);
+  }
+  .cta-section h2 { color: white; font-size: 2.4em; font-weight: 800; margin-bottom: 12px; position: relative; }
+  .cta-subtitle { color: var(--warm); font-size: 1.1em; font-weight: 600; margin-bottom: 8px; position: relative; }
+  .cta-section .cta-desc { color: rgba(255,255,255,0.7); font-size: 1.05em; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-line {
+    background: #06C755; color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 700; font-size: 1.05em;
+    border: none; cursor: pointer; transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(6,199,85,0.3);
+  }
+  .btn-line:hover { background: #05b34c; transform: translateY(-2px); box-shadow: 0 6px 25px rgba(6,199,85,0.4); }
+  .cta-note { margin-top: 24px; font-size: 0.85em; color: rgba(255,255,255,0.45); position: relative; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #0f1b2e; color: rgba(255,255,255,0.5); text-align: center;
+    padding: 40px 24px; font-size: 0.85em;
+  }
+  footer .footer-brand {
+    font-family: 'Poppins'; font-weight: 900; font-size: 1.3em;
+    color: white; margin-bottom: 8px;
+  }
+  footer .footer-brand span { color: var(--accent); }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin: 16px 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); transition: color 0.3s; font-size: 0.9em; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero h1 { font-size: 2.4em; }
+    .hero p { margin: 0 auto 32px; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { margin-top: 40px; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:not(:last-child)::after { display: none; }
+    .service-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 20px; gap: 16px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 1em; }
+    .hamburger { display: block; }
+    .trust-items { gap: 20px; }
+    .scroll-hint { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2em; }
+    .steps { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .section-title { font-size: 1.6em; }
+    .trust-items { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Flow<span>kub</span></div>
+    <button class="hamburger" onclick="this.classList.toggle('active'); document.querySelector('.nav-links').classList.toggle('open');">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#pain">ปัญหา</a>
+      <a href="#how">วิธีการ</a>
+      <a href="#cases">ผลงาน</a>
+      <a href="#services">บริการ</a>
+      <a href="#faq">คำถาม</a>
+      <a href="#cta" class="nav-cta">ปรึกษาฟรี</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">AI Workflow Automation สำหรับ SME ไทย</div>
+      <h1>
+        งาน<span class="gradient-text">ไหล</span><br>
+        ธุรกิจ<span class="gradient-text">โต</span>
+      </h1>
+      <p>ลดงานซ้ำๆ 80% ด้วยระบบอัตโนมัติ — เชื่อม LINE OA, จัดการออร์เดอร์, ส่ง invoice ไม่ต้องนั่งทำเองคับ</p>
+      <div class="hero-buttons">
+        <a href="#cta" class="btn-primary">ปรึกษาฟรี →</a>
+        <a href="#how" class="btn-secondary">ดูวิธีการ</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="workflow-preview">
+        <div class="wf-header">
+          <div class="wf-dot" style="background:#FF6B6B;"></div>
+          <div class="wf-dot" style="background:#FFD93D;"></div>
+          <div class="wf-dot" style="background:#00C9A7;"></div>
+          <div class="wf-title">workflow: auto-order-management</div>
+        </div>
+        <div class="wf-nodes">
+          <div class="wf-node">
+            <div class="wf-icon" style="background:rgba(6,199,85,0.15);">💬</div>
+            <div><div class="wf-node-text">LINE OA รับออร์เดอร์</div><div class="wf-node-sub">Trigger: ลูกค้าส่งข้อความ</div></div>
+          </div>
+          <div class="wf-arrow">↓</div>
+          <div class="wf-node">
+            <div class="wf-icon" style="background:rgba(0,201,167,0.15);">🤖</div>
+            <div><div class="wf-node-text">AI จัดหมวดหมู่คำสั่ง</div><div class="wf-node-sub">แยก: สั่งซื้อ / สอบถาม / ร้องเรียน</div></div>
+          </div>
+          <div class="wf-arrow">↓</div>
+          <div class="wf-node">
+            <div class="wf-icon" style="background:rgba(255,217,61,0.15);">📋</div>
+            <div><div class="wf-node-text">บันทึก + ส่งต่ออัตโนมัติ</div><div class="wf-node-sub">Google Sheets → แจ้งทีม → ตอบลูกค้า</div></div>
+          </div>
+          <div class="wf-arrow">↓</div>
+          <div class="wf-node">
+            <div class="wf-icon" style="background:rgba(0,201,167,0.15);">✅</div>
+            <div><div class="wf-node-text">เสร็จสมบูรณ์</div><div class="wf-node-sub">ลดเวลาจาก 3 ชม. → 5 นาที/วัน</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>เลื่อนลง</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-label">ทำไมเลือก Flowkub</div>
+  <div class="trust-items">
+    <div class="trust-item"><span class="trust-icon">🇹🇭</span> เข้าใจบริบทไทย 100%</div>
+    <div class="trust-item"><span class="trust-icon">💰</span> เริ่มต้น <span class="trust-highlight">15,000฿</span></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span> เห็นผลใน <span class="trust-highlight">1-2 สัปดาห์</span></div>
+    <div class="trust-item"><span class="trust-icon">🛡️</span> ดูแลต่อเนื่องรายเดือน</div>
+    <div class="trust-item"><span class="trust-icon">🔗</span> เชื่อม <span class="trust-highlight">400+</span> แอป</div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section id="pain">
+  <div class="section-inner">
+    <div class="section-label fade-up">ปัญหาที่เจอทุกวัน</div>
+    <div class="section-title fade-up">ร้านคุณเสียเวลากับงานพวกนี้ไหมคับ?</div>
+    <div class="section-desc fade-up">SME ไทยเสียเวลาเฉลี่ย 3-4 ชั่วโมง/วัน กับงานซ้ำๆ ที่ระบบทำแทนได้</div>
+
+    <div class="pain-grid">
+      <div class="pain-card fade-up">
+        <div class="pain-icon">💬</div>
+        <h4>ตอบ LINE ทีละคน</h4>
+        <p>วันละ 50-200 ข้อความ คำถามซ้ำๆ เรื่องราคา สต็อก เวลาเปิด-ปิด</p>
+        <div class="pain-time">เสียเวลา ~2 ชม./วัน</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-icon">📄</div>
+        <h4>ทำ Invoice / ใบเสนอราคา</h4>
+        <p>นั่งพิมพ์ทีละใบ Copy-paste จาก Excel ส่ง email ทีละฉบับ ผิดบ่อย</p>
+        <div class="pain-time">เสียเวลา ~1.5 ชม./วัน</div>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="pain-icon">📊</div>
+        <h4>สรุปยอดขาย / รายงาน</h4>
+        <p>ปลายวันต้องนั่งรวบรวมตัวเลข ทำ Excel ส่งเจ้าของ ทำซ้ำทุกวัน</p>
+        <div class="pain-time">เสียเวลา ~1 ชม./วัน</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <div class="section-inner">
+    <div class="section-label fade-up">วิธีการ</div>
+    <div class="section-title fade-up">ง่ายมากคับ — 4 ขั้นตอน</div>
+    <div class="section-desc fade-up">จากปัญหาถึงระบบอัตโนมัติ ใน 1-2 สัปดาห์</div>
+
+    <div class="steps fade-up">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>คุยกัน</h4>
+        <p>บอกปัญหาที่เจอ เราช่วยดูว่างานไหน automate ได้ ปรึกษาฟรีคับ</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>ออกแบบ</h4>
+        <p>วาง workflow เชื่อมแอปที่ใช้อยู่แล้ว ไม่ต้องเปลี่ยนระบบ</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>สร้าง + ทดสอบ</h4>
+        <p>สร้างระบบ ทดสอบจนมั่นใจ สอนวิธีใช้ เปิดใช้งานจริง</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>ดูแลต่อ</h4>
+        <p>ไม่ทิ้งกลางทาง ดูแลรายเดือน มีปัญหา inbox มาเลยคับ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS — ตัวเลขจากโปรเจกต์จริง -->
+<section id="results">
+  <div class="section-inner">
+    <div class="section-label fade-up">ผลลัพธ์จริง</div>
+    <div class="section-title fade-up">ตัวเลขจากระบบที่เราสร้าง</div>
+    <div class="section-desc fade-up">วัดผลได้จริง — จากโปรเจกต์จริงที่ส่งมอบแล้ว</div>
+
+    <div class="results-grid fade-up">
+      <div class="result-card">
+        <div class="result-number">11,600+</div>
+        <div class="result-label">ข้อความที่ AI จัดการ</div>
+        <div class="result-note">Chatbot ตอบแทนคน 24/7</div>
+      </div>
+      <div class="result-card">
+        <div class="result-number">7+</div>
+        <div class="result-label">ระบบที่สร้างแล้ว</div>
+        <div class="result-note">ครอบคลุม 3 อุตสาหกรรม</div>
+      </div>
+      <div class="result-card">
+        <div class="result-number">400</div>
+        <div class="result-label">โต๊ะ จัดการ Real-time</div>
+        <div class="result-note">อีเวนต์ใหญ่ 20 staff พร้อมกัน</div>
+      </div>
+      <div class="result-card">
+        <div class="result-number">24/7</div>
+        <div class="result-label">ระบบทำงานตลอด</div>
+        <div class="result-note">ไม่ต้องเปิดคอม ไม่ต้องจ้างคน</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="cases-section">
+  <div class="section-inner">
+    <div class="section-label fade-up">ผลงานจริง — CASE STUDY</div>
+    <div class="section-title fade-up">ธุรกิจจริง ผลลัพธ์จริง</div>
+    <div class="section-desc fade-up">ดูว่าเราช่วยธุรกิจแต่ละแบบได้ยังไง</div>
+
+    <div class="case-tabs fade-up">
+      <div class="case-tab active" onclick="showCase('case1', this)">ร้านอาหาร</div>
+      <div class="case-tab" onclick="showCase('case2', this)">เต้นท์รถมือสอง</div>
+      <div class="case-tab" onclick="showCase('case3', this)">คอนเสิร์ตกลางแจ้ง</div>
+    </div>
+
+    <!-- Case 1: ร้านอาหาร -->
+    <div id="case1" class="case-content active fade-up">
+      <div class="case-card">
+        <div class="case-header">
+          <span style="font-size:1.6em;">🍜</span>
+          <h3>ร้านอาหาร</h3>
+          <div class="case-badge">ระบบจัดการออร์เดอร์</div>
+        </div>
+        <div class="case-before-after">
+          <div class="case-ba-box before">
+            <div class="case-ba-label">ก่อน</div>
+            <p>รับออร์เดอร์ด้วยมือเขียนใส่กระดาษ ลายมือเละอ่านไม่ออก เอกสารกระจาย เก็บมั่ว หาไม่เจอ เสียเวลาสรุปยอดปลายวันอีก</p>
+          </div>
+          <div class="case-ba-box after">
+            <div class="case-ba-label">หลัง</div>
+            <p>ระบบ POS สั่งอาหารผ่านแท็บเล็ต สต็อกอัพเดตอัตโนมัติ ปิดยอดกดปุ่มเดียว ไม่มีกระดาษ ไม่มีลายมือ</p>
+          </div>
+        </div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">0</div>
+            <div class="case-stat-label">กระดาษ</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">Real-time</div>
+            <div class="case-stat-label">สต็อกอัพเดต</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">1 คลิก</div>
+            <div class="case-stat-label">ปิดยอดวัน</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2: เต้นท์รถมือสอง -->
+    <div id="case2" class="case-content fade-up">
+      <div class="case-card">
+        <div class="case-header">
+          <span style="font-size:1.6em;">🚗</span>
+          <h3>เต้นท์รถมือสอง</h3>
+          <div class="case-badge">AI Chatbot + LINE Automation</div>
+        </div>
+        <div class="case-before-after">
+          <div class="case-ba-box before">
+            <div class="case-ba-label">ก่อน</div>
+            <p>ตอบแชทลูกค้าทีละคน วันละ 50-200 ข้อความ คำถามซ้ำๆ เรื่องรุ่น ราคา สถานะรถ ตอบไม่ทัน ลูกค้าหายไป</p>
+          </div>
+          <div class="case-ba-box after">
+            <div class="case-ba-label">หลัง</div>
+            <p>AI Chatbot ตอบอัตโนมัติ 24/7 ผ่าน LINE OA — ลูกค้าถามรุ่น ราคา นัดดูรถ ระบบจัดการให้หมด คนยังไม่ตื่นก็ปิดลีดได้แล้ว</p>
+          </div>
+        </div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">2,700+</div>
+            <div class="case-stat-label">สนทนาที่จัดการ</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">24/7</div>
+            <div class="case-stat-label">ตอบลูกค้า</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">3</div>
+            <div class="case-stat-label">แพลตฟอร์มเชื่อมต่อ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3: คอนเสิร์ตกลางแจ้ง -->
+    <div id="case3" class="case-content fade-up">
+      <div class="case-card">
+        <div class="case-header">
+          <span style="font-size:1.6em;">🎪</span>
+          <h3>คอนเสิร์ตกลางแจ้ง</h3>
+          <div class="case-badge">AI Chatbot + 3 ระบบครบวงจร</div>
+        </div>
+        <div class="case-before-after">
+          <div class="case-ba-box before">
+            <div class="case-ba-label">ก่อน</div>
+            <p>ตอบแชทจอง+สอบถามทีละคน จองโต๊ะผ่านแชท จดมือ POS ขายเครื่องดื่มใช้กระดาษ สต็อกนับมือ งานอีเวนต์ 400 โต๊ะ วุ่นวายมาก</p>
+          </div>
+          <div class="case-ba-box after">
+            <div class="case-ba-label">หลัง</div>
+            <p>AI Chatbot ตอบ LINE + Facebook 8,900+ ข้อความอัตโนมัติ + 3 ระบบเชื่อมกัน — จองโต๊ะ Real-time + POS + สต็อก พนักงาน 20 คนใช้พร้อมกัน</p>
+          </div>
+        </div>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="case-stat-num">8,900+</div>
+            <div class="case-stat-label">ข้อความ AI ตอบ</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">400</div>
+            <div class="case-stat-label">โต๊ะ real-time</div>
+          </div>
+          <div class="case-stat">
+            <div class="case-stat-num">4</div>
+            <div class="case-stat-label">ระบบเชื่อมกัน</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: white;">
+  <div class="section-inner">
+    <div class="section-label fade-up">บริการ</div>
+    <div class="section-title fade-up">เลือกแพ็กเกจที่เหมาะกับคุณ</div>
+    <div class="section-desc fade-up">เริ่มต้นเล็กๆ ก่อนก็ได้คับ ค่อยๆ ขยาย</div>
+
+    <div class="service-grid fade-up">
+      <div class="service-card">
+        <div class="service-emoji">🌱</div>
+        <h4>Starter — "เริ่มให้งานไหล"</h4>
+        <div class="service-sub">อยากลอง automation ครั้งแรก</div>
+        <ul class="service-features">
+          <li>Workflow 1-2 ตัว</li>
+          <li>เช่น auto-reply LINE, ส่ง invoice อัตโนมัติ</li>
+          <li>ออกแบบ + สร้าง + ติดตั้ง</li>
+          <li>1 เดือน support</li>
+        </ul>
+        <div class="service-price">15,000฿ <span class="service-price-sub">setup + 5,000฿/เดือน</span></div>
+      </div>
+
+      <div class="service-card featured">
+        <div class="service-emoji">🚀</div>
+        <h4>Growth — "ระบบเต็มรูปแบบ"</h4>
+        <div class="service-sub">จริงจังกับ automation + AI</div>
+        <ul class="service-features">
+          <li>Workflow 3-5 ตัว + AI Agent 1 ตัว</li>
+          <li>Lead management, chatbot, report auto</li>
+          <li>Consultation + Training ครบ</li>
+          <li>Monthly maintenance ดูแลต่อเนื่อง</li>
+        </ul>
+        <div class="service-price">50,000-100,000฿ <span class="service-price-sub">setup + 15,000฿/เดือน</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-emoji">⚡</div>
+        <h4>Quick Fix — "แก้จุดเดียว"</h4>
+        <div class="service-sub">จ้างเป็นชิ้นงาน ไม่ผูกมัด</div>
+        <ul class="service-features">
+          <li>Workflow เดี่ยว 1 ตัว</li>
+          <li>แก้ปัญหาเฉพาะจุด</li>
+          <li>ส่งมอบภายใน 3-5 วัน</li>
+        </ul>
+        <div class="service-price">5,000-15,000฿ <span class="service-price-sub">ต่อ workflow</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-emoji">🏢</div>
+        <h4>Enterprise — "จัดการทุกอย่าง"</h4>
+        <div class="service-sub">องค์กรขนาดกลาง-ใหญ่</div>
+        <ul class="service-features">
+          <li>Workflow ทั้งองค์กร + Custom AI</li>
+          <li>Self-hosted, data อยู่ในไทย</li>
+          <li>Full consultation + Architecture</li>
+          <li>Dedicated support</li>
+        </ul>
+        <div class="service-price">150,000-500,000฿ <span class="service-price-sub">setup + 30,000฿+/เดือน</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section id="integrations">
+  <div class="section-inner" style="text-align: center;">
+    <div class="section-label fade-up">เชื่อมต่อได้หมด</div>
+    <div class="section-title fade-up" style="margin-left:auto; margin-right:auto;">เชื่อมกับแอปที่คุณใช้อยู่แล้ว</div>
+    <div class="section-desc fade-up" style="margin-left:auto; margin-right:auto;">ไม่ต้องเปลี่ยนระบบ Flowkub เชื่อมให้คับ</div>
+
+    <div class="integration-logos fade-up">
+      <div class="int-logo"><span class="int-icon">💬</span> LINE OA</div>
+      <div class="int-logo"><span class="int-icon">📊</span> Google Sheets</div>
+      <div class="int-logo"><span class="int-icon">🛒</span> Shopee</div>
+      <div class="int-logo"><span class="int-icon">🛍️</span> Lazada</div>
+      <div class="int-logo"><span class="int-icon">💰</span> PromptPay</div>
+      <div class="int-logo"><span class="int-icon">🧾</span> e-Tax Invoice</div>
+      <div class="int-logo"><span class="int-icon">📧</span> Gmail / Outlook</div>
+      <div class="int-logo"><span class="int-icon">📋</span> FlowAccount</div>
+      <div class="int-logo"><span class="int-icon">📱</span> Facebook</div>
+      <div class="int-logo"><span class="int-icon">🗂️</span> Notion / Trello</div>
+      <div class="int-logo"><span class="int-icon">🤖</span> ChatGPT / Claude AI</div>
+      <div class="int-logo"><span class="int-icon">➕</span> อีก 400+ แอป</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="text-align:center;">คำถามที่พบบ่อย</div>
+    <div class="section-title fade-up" style="text-align:center; margin-left:auto; margin-right:auto;">สงสัยอะไร ถามได้เลยคับ</div>
+    <div style="height: 32px;"></div>
+
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ไม่เก่งเทค ใช้ได้ไหม?</div>
+        <div class="faq-a">ได้เลยคับ! Flowkub ทำทุกอย่างให้ — ออกแบบ สร้าง ติดตั้ง สอนใช้ คุณแค่บอกว่าอยากให้ระบบทำอะไร เราจัดการให้หมดคับ ไม่ต้องเขียน code ไม่ต้องเข้าใจเทคนิค</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ใช้เวลาทำนานแค่ไหน?</div>
+        <div class="faq-a">Starter package ใช้เวลาประมาณ 3-7 วัน, Growth package 1-2 สัปดาห์ ขึ้นอยู่กับความซับซ้อนของ workflow คับ เราจะบอก timeline ชัดเจนตั้งแต่แรก</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ต้องเปลี่ยนระบบที่ใช้อยู่ไหม?</div>
+        <div class="faq-a">ไม่ต้องเลยคับ! Flowkub เชื่อมกับแอปที่คุณใช้อยู่แล้ว — LINE OA, Google Sheets, FlowAccount, Shopee, Lazada ฯลฯ เราแค่เชื่อมระบบเข้าด้วยกันให้ทำงานอัตโนมัติ</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ถ้าระบบมีปัญหาล่ะ?</div>
+        <div class="faq-a">ลูกค้าที่ใช้ monthly retainer จะได้ support ต่อเนื่อง — มีปัญหา inbox หรือ LINE มาได้เลย เราดูแลให้คับ ไม่ทิ้งกลางทาง ถ้าเป็น Quick Fix จะมี 7 วัน warranty หลังส่งมอบ</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ข้อมูลของเราปลอดภัยไหม?</div>
+        <div class="faq-a">ปลอดภัยคับ! ระบบ workflow ใช้ n8n ที่เป็น open-source ที่บริษัทใหญ่ทั่วโลกใช้ และสามารถ self-hosted ได้ถ้าต้องการให้ข้อมูลอยู่ใน server ของคุณเองทั้งหมด</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">ปรึกษาก่อนได้ไหม ยังไม่แน่ใจ?</div>
+        <div class="faq-a">ได้เลยคับ! ปรึกษาฟรี ไม่มีค่าใช้จ่าย ไม่ผูกมัด — บอกปัญหาที่เจอ เราจะช่วยดูว่างานไหน automate ได้บ้าง คุ้มไหม แล้วค่อยตัดสินใจ แอด LINE @flowkub ได้เลยคับ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="cta-subtitle">ปรึกษาฟรี ไม่มีค่าใช้จ่าย</div>
+  <h2>พร้อมให้งานไหลขึ้นไหมคับ?</h2>
+  <p class="cta-desc">บอกปัญหาที่เจอ เราจะช่วยดูว่า automate อะไรได้บ้าง แล้วค่อยตัดสินใจ</p>
+  <div class="cta-buttons">
+    <a href="https://lin.ee/flowkub" class="btn-line">
+      <span style="font-size:1.2em;">💬</span> แอด LINE: @flowkub
+    </a>
+    <a href="https://m.me/flowkub" class="btn-primary">
+      Inbox Facebook →
+    </a>
+  </div>
+  <p class="cta-note">ตอบทุกข้อความภายใน 24 ชั่วโมงคับ</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Flow<span>kub</span></div>
+  <p>โฟลว์คับ — AI Workflow Automation สำหรับ SME ไทย</p>
+  <div class="footer-links">
+    <a href="#services">บริการ</a>
+    <a href="#faq">คำถามที่พบบ่อย</a>
+    <a href="#cta">ติดต่อเรา</a>
+  </div>
+  <p style="margin-top: 16px;">"งานไหล ธุรกิจโต"</p>
+  <p style="margin-top: 12px; font-size: 0.8em;">&copy; 2026 Flowkub. All rights reserved.</p>
+</footer>
+
+<!-- Scripts -->
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile menu
+      document.querySelector('.nav-links').classList.remove('open');
+      document.querySelector('.hamburger').classList.remove('active');
+    }
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Case study tabs
+function showCase(id, tab) {
+  document.querySelectorAll('.case-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.case-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+}
+</script>
+
+</body>
+</html>
